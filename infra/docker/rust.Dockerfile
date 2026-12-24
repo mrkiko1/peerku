@@ -20,7 +20,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     && mkdir /out && cp target/release/identity target/release/keys target/release/conversations \
        target/release/messaging target/release/edge-agent /out/
 
-FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS base
+FROM docker.io/library/debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS base
 # 10001 is shared with the gateway image so both can use the same Unix socket; in production it maps
 # to the peerku user (UserNS=keep-id)
 RUN useradd --system --uid 10001 --user-group peerku \
